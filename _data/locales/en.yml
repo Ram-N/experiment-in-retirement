@@ -1,0 +1,7 @@
+# Overrides for the theme's en locale (deep-merged with the gem's copy).
+copyright:
+  # No license line under posts
+  license:
+    template: ""
+  brief: All rights reserved.
+  verbose: All rights reserved.
