@@ -1,0 +1,10 @@
+<!-- Site banner: title and tagline over site.banner_image -->
+<header
+  id="site-banner"
+  {% if site.banner_image %}
+    style="background-image: url('{{ site.banner_image | relative_url }}');"
+  {% endif %}
+>
+  <a href="{{ '/' | relative_url }}" class="banner-title">{{ site.title }}</a>
+  <p class="banner-tagline">{{ site.tagline }}</p>
+</header>

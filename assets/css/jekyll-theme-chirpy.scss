@@ -22,3 +22,183 @@
   font-size: inherit;
   color: inherit;
 }
+
+/* ---- Sepia / paper palette (site is pinned to light mode in _config.yml) ---- */
+:root[data-bs-theme='light'] {
+  --main-bg: #f6eedb;
+  --mask-bg: #c9b897;
+  --main-border-color: #e6d8b9;
+
+  --text-color: #3b2f24;
+  --text-muted-color: #7a6852;
+  --heading-color: #2e2218;
+  --label-color: #5e4c39;
+  --blockquote-border-color: #d8c39d;
+  --blockquote-text-color: #6b5946;
+  --link-color: #8a3c14;
+  --link-underline-color: #dcc7a2;
+  --button-bg: #faf4e6;
+  --btn-border-color: #e3d3b2;
+  --btn-backtotop-color: #6b5946;
+  --btn-backtotop-border-color: #e3d3b2;
+  --img-bg: radial-gradient(circle, #faf4e6 0%, #efe3c8 100%);
+  --shimmer-bg: linear-gradient(90deg, rgb(246 238 219 / 0%) 0%, rgb(232 219 190 / 100%) 50%, rgb(246 238 219 / 0%) 100%);
+  --menu-bg: #faf4e6;
+  --menu-border-color: #e3d3b2;
+  --menu-highlight-bg: rgb(138 60 20 / 8%);
+
+  --sidebar-bg: #ebdfc4;
+  --sidebar-border-color: #dccbaa;
+  --sidebar-muted-color: #5e4c39;
+  --sidebar-active-color: #2e2218;
+  --sidebar-hover-bg: rgb(138 90 43 / 12%);
+  --sidebar-btn-bg: #f6eedb;
+  --sidebar-btn-color: #7a6852;
+
+  --topbar-bg: rgb(246 238 219 / 85%);
+  --topbar-text-color: #5e4c39;
+  --search-border-color: #e3d3b2;
+  --search-icon-color: #a8946f;
+  --input-focus-border-color: #b9a27a;
+
+  --post-list-text-color: #6b5946;
+  --btn-patinator-text-color: #5e4c39;
+  --btn-paginator-hover-color: #ebdfc4;
+
+  --toc-highlight: #8a3c14;
+  --btn-share-color: #8c7a62;
+  --btn-share-hover-color: #8a3c14;
+  --card-bg: #faf4e6;
+  --card-hover-bg: #efe3c8;
+  --card-shadow: rgb(90 60 30 / 6%) 0 2px 6px 0, rgb(160 130 90 / 20%) 0 0 0 1px;
+  --footnote-target-bg: #f3dfb0;
+  --tb-odd-bg: #f0e6cf;
+  --tb-border-color: #e3d3b2;
+
+  --tag-border: #d8c39d;
+  --tag-shadow: #e3d3b2;
+  --tag-hover: #e8dcc0;
+  --search-tag-bg: #efe3c8;
+  --categories-border: rgb(90 60 30 / 15%);
+  --categories-hover-bg: #e8dcc0;
+  --timeline-color: rgb(90 60 30 / 12%);
+  --timeline-node-bg: #c4ae8a;
+  --timeline-year-dot-color: #f6eedb;
+  --highlight-bg-color: #efe3c8;
+  --inline-code-bg: rgb(90 60 30 / 7%);
+}
+
+/* Bookish serif for reading text and titles */
+.content,
+h1, h2, h3, h4, h5,
+#post-list .card-title,
+.banner-title {
+  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif;
+}
+
+/* ---- Sidebar: no avatar/title; the banner carries the name ---- */
+#sidebar .profile-wrapper {
+  display: none;
+}
+
+#sidebar nav {
+  margin-top: 2.5rem;
+}
+
+/* ---- Banner ---- */
+#site-banner {
+  position: relative;
+  margin: 1rem 0 0.5rem;
+  padding: 0 2rem 1.5rem;
+  aspect-ratio: 3 / 1;
+  max-height: 280px;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #b7875a center / cover no-repeat;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(46 34 24 / 55%) 0%, rgb(46 34 24 / 0%) 65%);
+  }
+
+  > * {
+    position: relative;
+  }
+
+  .banner-title {
+    color: #fdf6e6;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.15;
+    text-shadow: 0 1px 3px rgb(46 34 24 / 50%);
+    border: 0;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+
+  .banner-tagline {
+    margin: 0.35rem 0 0;
+    color: #f3e4c4;
+    font-style: italic;
+    font-size: clamp(0.9rem, 1.6vw, 1.1rem);
+    text-shadow: 0 1px 2px rgb(46 34 24 / 50%);
+  }
+
+  @media (max-width: 991.98px) {
+    margin: 0.5rem 0.75rem 0;
+    padding: 0 1.25rem 1rem;
+  }
+}
+
+/* ---- Blog Archive panel ---- */
+#blog-archive {
+  details {
+    margin: 0.15rem 0;
+  }
+
+  summary {
+    cursor: pointer;
+    color: var(--text-color);
+  }
+
+  .archive-month {
+    margin-left: 1rem;
+  }
+
+  .archive-count {
+    color: var(--text-muted-color);
+    font-size: 0.85em;
+  }
+
+  ul {
+    margin: 0.25rem 0 0.5rem 1.1rem;
+    font-size: 0.85rem;
+  }
+
+  li {
+    margin: 0.3rem 0;
+    line-height: 1.35;
+  }
+
+  a {
+    color: var(--text-muted-color);
+    border-bottom: none;
+
+    &:hover,
+    &.current {
+      color: var(--link-color);
+    }
+
+    &.current {
+      font-weight: 600;
+    }
+  }
+}

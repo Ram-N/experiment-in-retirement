@@ -1,0 +1,48 @@
+<!--
+  Blogger-style "Blog Archive": years > months > posts.
+  Replaces the theme's "Recently Updated" list. Rendered once (include_cached),
+  so the script below opens the branch for the page being viewed.
+-->
+
+{% assign years = site.posts | group_by_exp: 'post', "post.date | date: '%Y'" %}
+
+<section id="blog-archive">
+  <h2 class="panel-heading">Blog Archive</h2>
+  <div class="content mt-2 ms-1">
+    {% for year in years %}
+      <details class="archive-year" data-year="{{ year.name }}">
+        <summary>{{ year.name }} <span class="archive-count">({{ year.size }})</span></summary>
+        {% assign months = year.items | group_by_exp: 'post', "post.date | date: '%m'" %}
+        {% for month in months %}
+          {% assign first = month.items | first %}
+          <details class="archive-month" data-month="{{ year.name }}/{{ month.name }}">
+            <summary>
+              {{ first.date | date: '%B' }} <span class="archive-count">({{ month.size }})</span>
+            </summary>
+            <ul class="list-unstyled">
+              {% for post in month.items %}
+                <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+              {% endfor %}
+            </ul>
+          </details>
+        {% endfor %}
+      </details>
+    {% endfor %}
+  </div>
+</section>
+
+<script>
+  (function () {
+    var archive = document.getElementById('blog-archive');
+    var path = decodeURI(location.pathname);
+    var m = path.match(/\/(\d{4})\/(\d{2})\/[^/]+\.html$/);
+    var year = archive.querySelector(m ? '[data-year="' + m[1] + '"]' : '.archive-year');
+    if (year) year.open = true;
+    if (!m) return;
+    var month = archive.querySelector('[data-month="' + m[1] + '/' + m[2] + '"]');
+    if (month) month.open = true;
+    archive.querySelectorAll('a').forEach(function (a) {
+      if (decodeURI(a.pathname) === path) a.classList.add('current');
+    });
+  })();
+</script>

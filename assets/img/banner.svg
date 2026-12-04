@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 600" preserveAspectRatio="xMidYMid slice">
+  <!-- Placeholder banner: late-afternoon sun over rolling hills, sepia palette -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9d6b0"/>
+      <stop offset="0.55" stop-color="#e8c38c"/>
+      <stop offset="1" stop-color="#d9a066"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.62" r="0.45">
+      <stop offset="0" stop-color="#fff3d6" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fff3d6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1800" height="600" fill="url(#sky)"/>
+  <rect width="1800" height="600" fill="url(#glow)"/>
+  <circle cx="1300" cy="375" r="70" fill="#fbe7bf"/>
+  <g fill="none" stroke="#7a5a3a" stroke-width="3" stroke-linecap="round" opacity="0.55">
+    <path d="M1010 170 q12 -10 24 0 q12 -10 24 0"/>
+    <path d="M1075 140 q9 -8 18 0 q9 -8 18 0"/>
+    <path d="M960 205 q8 -7 16 0 q8 -7 16 0"/>
+  </g>
+  <path d="M0 400 C250 330 480 360 700 390 S1150 330 1400 360 S1700 400 1800 380 V600 H0 Z" fill="#c99566"/>
+  <path d="M0 450 C300 400 560 430 820 455 S1300 410 1550 440 S1750 470 1800 460 V600 H0 Z" fill="#a8774d"/>
+  <path d="M0 515 C320 480 640 500 900 520 S1450 490 1800 515 V600 H0 Z" fill="#7d5737"/>
+  <!-- lone tree with a bench -->
+  <g fill="#4f3824">
+    <rect x="1508" y="395" width="10" height="60"/>
+    <ellipse cx="1513" cy="378" rx="48" ry="36"/>
+    <ellipse cx="1485" cy="395" rx="28" ry="20"/>
+    <ellipse cx="1543" cy="392" rx="30" ry="21"/>
+    <rect x="1560" y="438" width="56" height="5"/>
+    <rect x="1563" y="443" width="4" height="14"/>
+    <rect x="1609" y="443" width="4" height="14"/>
+    <rect x="1560" y="426" width="56" height="4"/>
+  </g>
+</svg>
