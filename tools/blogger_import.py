@@ -5,7 +5,9 @@
 """Convert a Blogger Takeout feed.atom into Jekyll (Chirpy) posts.
 
 Usage:
-    uv run --script tools/blogger_import.py <feed.atom> <site_root> [--blog-host HOST]
+    uv run --script tools/blogger_import.py <feed.atom> <site_root> [--blog-host HOST] [--tz ZONE]
+
+The blog host and time zone default to the settings.csv next to feed.atom.
 
 Writes LIVE posts to _posts/, DRAFT posts to _drafts/, comments are skipped.
 Images hosted on Blogger are downloaded at original size to
@@ -13,6 +15,7 @@ assets/img/posts/<slug>/ and referenced via Chirpy's `media_subpath`.
 """
 
 import argparse
+import csv
 import json
 import re
 import sys
@@ -29,7 +32,6 @@ from markdownify import MarkdownConverter
 from PIL import Image
 
 NS = {"a": "http://www.w3.org/2005/Atom", "b": "http://schemas.google.com/blogger/2018"}
-TZ = ZoneInfo("America/Chicago")  # blog_time_zone from settings.csv
 BLOGGER_IMG = re.compile(r"^https?://([^/]*\.)?(googleusercontent\.com|bp\.blogspot\.com|blogger\.com)/")
 SIZE_SEG = re.compile(r"/(s\d+(-h)?|w\d+-h\d+[^/]*)/(?=[^/]+$)")
 
@@ -65,9 +67,10 @@ class Converter(MarkdownConverter):
 
 
 class Importer:
-    def __init__(self, site, blog_host):
+    def __init__(self, site, blog_host, tz):
         self.site = site
         self.blog_host = blog_host
+        self.tz = tz
         self.downloads = 0
         self.failures = []
 
@@ -219,8 +222,8 @@ class Importer:
         get = lambda tag: (entry.find(tag, NS).text or "").strip() if entry.find(tag, NS) is not None else ""
         status = get("b:status")
         title = get("a:title") or "Untitled"
-        published = datetime.fromisoformat(get("a:published").replace("Z", "+00:00")).astimezone(TZ)
-        updated = datetime.fromisoformat(get("a:updated").replace("Z", "+00:00")).astimezone(TZ)
+        published = datetime.fromisoformat(get("a:published").replace("Z", "+00:00")).astimezone(self.tz)
+        updated = datetime.fromisoformat(get("a:updated").replace("Z", "+00:00")).astimezone(self.tz)
         filename = get("b:filename")
         slug = Path(filename).stem if filename else slugify(title)
         tags = [c.get("term") for c in entry.findall("a:category", NS) if c.get("term")]
@@ -257,11 +260,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("feed")
     ap.add_argument("site")
-    ap.add_argument("--blog-host", default="retirementexperiment.blogspot.com")
+    ap.add_argument("--blog-host")
+    ap.add_argument("--tz")
     args = ap.parse_args()
 
+    settings_csv = Path(args.feed).with_name("settings.csv")
+    settings = next(csv.DictReader(settings_csv.open(encoding="utf-8"))) if settings_csv.exists() else {}
+    blog_host = args.blog_host or f"{settings['blog_subdomain']}.blogspot.com"
+    tz = ZoneInfo(args.tz or settings["blog_time_zone"])
+    print(f"blog: {blog_host}, time zone: {tz}")
+
     root = ET.parse(args.feed).getroot()
-    imp = Importer(Path(args.site), args.blog_host)
+    imp = Importer(Path(args.site), blog_host, tz)
     counts = {}
     mismatched = []
     for entry in root.findall("a:entry", NS):
