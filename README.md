@@ -12,7 +12,7 @@ Posts were generated from a Google Takeout export with `tools/blogger_import.py`
 uv run --script tools/blogger_import.py path/to/feed.atom .
 ```
 
-It writes published posts to `_posts/`, drafts to `_drafts/`, and downloads Blogger-hosted images at original size to `assets/img/posts/<slug>/`.
+It reads the blog host and time zone from the `settings.csv` next to the feed, writes published posts to `_posts/`, drafts to `_drafts/`, and downloads Blogger-hosted images at original size to `assets/img/posts/<slug>/`.
 
 ## Local preview
 
