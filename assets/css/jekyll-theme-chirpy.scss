@@ -202,3 +202,15 @@ h1, h2, h3, h4, h5,
     }
   }
 }
+
+/* ---- Landing page: intro above the archive list ---- */
+.archives-intro {
+  margin: 1.5rem 0 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--main-border-color);
+}
+
+/* Archive rows: the theme hard-codes a white gradient on odd rows */
+#archives ul li:nth-child(odd) {
+  background-image: linear-gradient(to left, #faf4e6, #f8f0de, #faf4e6, #f8f0de, #faf4e6);
+}
